@@ -1,6 +1,6 @@
-/* 制谱师 · 调试台 — DSH 测试版插件（v0.5 合谱调试 + 只读快照）。
+/* 制谱师 · 调试台 — DSH 测试版插件（v0.6 合谱调试 + 只读快照）。
  * 运行时代码由 scripts/build-plugin.mjs 把 SNAPSHOT 和单文件 APP_HTML 注入本模板后写入 client.js。
- * 默认在面板内用 iframe srcDoc 运行三端 v0.5 完整合谱调试（增减小节、空拍位插入音符、音高/时值/技法/和弦/声部调试）；
+ * 默认在面板内用 iframe srcDoc 运行三端 v0.6 完整合谱调试（增减小节、空拍位插入音符、音高/时值/技法/和弦/声部调试）；
  * 也可切到只读快照与调试信息。不会修改会话列表、不会访问 DSH host。
  */
 window.__ModuleLoader__.load({
@@ -28,7 +28,7 @@ window.__ModuleLoader__.load({
         copyFailed: '复制失败，请在「数据」页手动复制',
         notice: '只读快照：不改会话列表，也不改 DSH 主机；谱面来自本机三端网页版的真实渲染结果。',
         appTitle: '制谱师 · 合谱调试',
-        appHint: 'v0.5 完整调试：增减小节 · 空拍位插入音符 · 音高/时值/技法/和弦/声部 · 撤销重做 · 草稿自动保存',
+        appHint: 'v0.6 完整调试：任意人声分谱块末尾增 / 减 1 小节（其它分谱一起顺移）· 空拍位插入音符 · 音高/时值/技法/和弦/声部 · 撤销重做 · 草稿自动保存',
         appSnapshot: '只读快照',
         appOpen: '打开合谱调试',
         appNewWindow: '新窗口打开',
@@ -110,7 +110,7 @@ window.__ModuleLoader__.load({
         copyFailed: 'Copy failed — copy manually from the Data tab',
         notice: 'Read-only snapshot: session list and DSH host are untouched. Scores come from the real local web app render.',
         appTitle: 'Score Smith · Score Debug',
-        appHint: 'v0.5 full debug: add/remove bars · insert notes in empty beats · pitch/duration/technique/chord/voice · undo/redo · autosaved draft',
+        appHint: 'v0.6 full debug: add/remove bars · insert notes in empty beats · pitch/duration/technique/chord/voice · undo/redo · autosaved draft',
         appSnapshot: 'Read-only snapshot',
         appOpen: 'Open debug workbench',
         appNewWindow: 'Open in new window',
@@ -408,7 +408,7 @@ window.__ModuleLoader__.load({
       @media (prefers-reduced-motion: reduce) {
         .ssdbg-root * { transition: none !important; animation: none !important; }
       }
-      /* ---------- v0.5 合谱调试（完整交互 iframe）外壳 ---------- */
+      /* ---------- v0.6 合谱调试（完整交互 iframe）外壳 ---------- */
       .ssdbg-apphost {
         --ssdbg-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
         --ssdbg-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;

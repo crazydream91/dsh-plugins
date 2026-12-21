@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "capturedAt": "2026-12-21T04:25:55.996Z",
+  "capturedAt": "2026-12-21T05:16:32.092Z",
   "source": "http://127.0.0.1:8788/",
-  "appVersion": "网页版 v0.5",
+  "appVersion": "网页版 v0.6",
   "generatedAt": "2026-12-20 10:32",
   "policy": 3,
   "coverageLabel": "每模式前 3 个可渲染分谱块",
@@ -1936,6 +1936,6 @@
     "embeddedSvgs": 21,
     "svgBytes": 550183
   },
-  "clientVersion": "0.5.0",
-  "appMode": "full-debug-v0.5"
+  "clientVersion": "0.6.0",
+  "appMode": "full-debug-v0.6"
 }

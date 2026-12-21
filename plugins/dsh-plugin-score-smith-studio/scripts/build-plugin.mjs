@@ -1,6 +1,6 @@
 // 从运行中的三端网页版 (8788) 提取真实曲目/分谱/分谱块 SVG，生成插件使用的：
 //   1) 只读快照 SNAPSHOT（用于「只读快照」模式与诊断信息）；
-//   2) 单文件自包含的 v0.5 网页版 APP_HTML（内嵌 VexFlow、曲库数据、渲染器与 app.js，供插件面板里的
+//   2) 单文件自包含的 v0.6 网页版 APP_HTML（内嵌 VexFlow、曲库数据、渲染器与 app.js，供插件面板里的
 //      iframe 直接运行完整的「合谱调试」：增减小节、空拍位插入音符、音高/时值/技法/和弦/声部、撤销重做）。
 // 用法（在插件根目录下，用 DSH 自带的 Node）：
 //   node scripts/build-plugin.mjs            # 只读快照每个模式内嵌前 3 个可渲染分谱块 + 完整调试 APP
@@ -184,7 +184,7 @@ for (const s of snapshot.songs) {
 }
 snapshot.stats = stats;
 snapshot.clientVersion = pkg.version;
-snapshot.appMode = 'full-debug-v0.5';
+snapshot.appMode = 'full-debug-v0.6';
 const emptyPart = snapshot.songs.flatMap((s) => s.parts).filter((p) => p.blocks.length === 0);
 if (!stats.embeddedSvgs) throw new Error('没有提取到任何 SVG，检查 8788 页面状态');
 if (emptyPart.length && !emptyPart.every((p) => p.emptyState)) throw new Error('空模式缺少 emptyState');
