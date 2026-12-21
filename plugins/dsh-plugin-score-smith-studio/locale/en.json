@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Score Smith · Debug Bench",
+    "description": "A read-only Score Smith debug bench in the DSH sidebar: inspect real rendered score blocks, part modes and diagnostics. Does not touch the session list or the DSH host. Test build for debugging."
+  }
+}

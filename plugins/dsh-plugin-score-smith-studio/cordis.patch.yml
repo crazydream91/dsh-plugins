@@ -1,0 +1,4 @@
+# 制谱师 · 调试台：只新增自己的入口行，不覆盖官方 sidebar.panellist / main，也不动会话列表。
+- insert:
+    - id: score-smith-debug
+      name: '@local/dsh-plugin-score-smith-debug'

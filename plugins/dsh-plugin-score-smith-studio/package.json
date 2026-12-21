@@ -1,0 +1,39 @@
+{
+  "name": "@local/dsh-plugin-score-smith-debug",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "制谱师 · 调试台（DSH 测试版插件）：默认在面板内运行三端 v0.5 完整「合谱调试」——增减小节、空拍位插入音符、音高/时值/技法/和弦/声部调试、撤销重做与草稿保存；可切换只读快照、SVG 源码与调试数据。不改会话列表，不改 DSH 主机。 · Score Smith Debug Bench for DSH: full v0.5 score-debug workbench (add/remove bars, insert notes in empty beats, pitch/duration/technique/chord/voice) plus a read-only snapshot view.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-plugin.mjs",
+    "build:all": "node scripts/build-plugin.mjs --blocks=all",
+    "check": "node --check client.js && node --check scripts/build-plugin.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

@@ -7,6 +7,7 @@
 | 插件 | 版本 | 说明 |
 |---|---|---|
 | `dsh-plugin-score-smith` | 0.1.0 | 听音制谱：分轨 → 识音 → 可编辑曲谱（五线谱 / 简谱 / 六线谱 / 鼓谱） |
+| `dsh-plugin-score-smith-studio` | 0.5.0 | 制谱师 · 调试台：DSH 面板内嵌 v0.5 合谱调试（增减小节、空拍位插入音符、音高 / 时值 / 技法 / 和弦 / 声部、撤销重做、草稿保存）+ 只读快照 / SVG 源码 / 调试 JSON；不改 DSH 主机与会话列表 |
 | `dsh-plugin-stems` | 0.1.0 | 音轨分离：demucs 六轨拆分与混音 |
 | `dsh-plugin-hello` | 0.1.0 | 最小可运行插件模板 |
 | `qq-bridge` | — | QQ ↔ DSH 桥接（非插件，独立进程） |
@@ -15,6 +16,7 @@
 ## [Unreleased]
 
 ### Added
+- `dsh-plugin-score-smith-studio` 0.5.0：制谱师 · 调试台（测试版）。在 DSH 侧栏新增「制谱师 · 调试台」入口，默认在面板内以 `iframe srcDoc` 运行自包含的 v0.5 单文件应用（增减小节、空拍位插入音符、音级 / 升降 / 八度 / 时值 / 附点 / 延音 / 歌词、撤销 / 重做 / 恢复原谱、变速试听、草稿本地保存），可切换只读快照台（曲目 / 模式 / 分谱块 SVG / SVG 源码 / 调试数据 / 复制诊断 JSON），不修改 DSH 主机代码与会话列表。内嵌应用与只读快照均来自真实曲谱数据；`client.js` 约 1.9 MB，随仓库提供构建脚本 `scripts/build-plugin.mjs` 与无头验收 `scripts/test-embedded.mjs`。
 - 仓库初始化：四个模块（插件 / QQ 桥接 / 语音 / 出图）
 - `dsh-plugin-score-smith` 并入（0.1.0）：分轨、音高识别、量化、乐理库、MusicXML/MIDI 导出、多谱种排版
 - `qq-bridge` 脱敏入库（`config.example.json`，不含 token 与白名单）
