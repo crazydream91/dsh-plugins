@@ -40,7 +40,8 @@
 - 入口：侧栏「制谱师 · 调试台」，`sidebar.panellist` 与 `main` 两个 slot 注册成功（`id` / `key` 均为 `score-smith-debug`，不占用会话或官方 key）。
 - 快照模式（v0.4 实机验证）：小星星人声↔钢琴切换、剩下的盛夏（25 块但只列 3 个内嵌块）、将世事高枕 5 个模式与「其他 · 待确认音色」空态、SVG 源码视图、数据视图、调试栏收起/展开、复制诊断（`clipboard.copy:ok`）；视口无横向溢出。
 - 内嵌合谱调试模式（v0.5）：`scripts/test-embedded.mjs` 在 1280×840 headless Edge 中解出 `APP_HTML` 并验证：应用可启动、进入「合谱调试」、选中音符、点空拍槽进入待写入、点「＋ 写入新音符」后音符数 14 → 15、撤销/重做/删除/加减小节按钮可用，控制台无报错；**PASS**。
-- 证据截图：`refs/dsh-final-plugin.png`（v0.4 只读调试台）、`refs/dsh-real-02-piano.png`、`refs/dsh-real-03-shengxia.png`；内嵌模式自测截图 `refs/plugin-embedded-01-home.png`、`refs/plugin-embedded-02-debug.png`。
+- 内嵌合谱调试模式（v0.5，真实 DSH 桌面窗口）：2026-12-21 在 DSH 侧栏点击「制谱师 · 调试台」，面板顶部显示「制谱师 · 合谱调试 v0.5.0 · 合谱调试」，默认嵌入完整 v0.5 应用（网页版 v0.5）；进入「合谱调试」后可见合谱总览、和弦带、C4 选中 HUD、音级 / 升降 / 八度 / 时值 / 附点 / 延音 / `＋ 插入音符` / `＋ 加小节` / `－ 减小节` 按钮，页面无横向溢出。截图：`refs/dsh-v05-plugin.png`（默认内嵌）、`refs/dsh-v05-plugin-debug.png`（合谱调试视图）。
+- 证据截图：`refs/dsh-final-plugin.png`（v0.4 只读调试台）、`refs/dsh-real-02-piano.png`、`refs/dsh-real-03-shengxia.png`；内嵌模式自测截图 `refs/plugin-embedded-01-home.png`、`refs/plugin-embedded-02-debug.png`、`refs/dsh-v05-plugin.png`、`refs/dsh-v05-plugin-debug.png`。
 - 未在真实 DSH 里验证的：浅色主题观感（固定深色暖调 + 纸墨配色，不做主题切换）、英文界面完整截图、插件内嵌模式在 DSH iframe 里的音色试听听感（无头浏览器只验证了功能链路与采样加载，未做人耳听审）。
 
 ## 安装
