@@ -1,7 +1,8 @@
-/* 制谱师 · 调试台 — DSH 测试版插件（v0.6 合谱调试 + 只读快照）。
+/* 制谱师 · 调试台 — DSH 测试版插件（v0.6.6 参考式低把位自动编排 + 指法连续性 + 跟练播放 + 调试台 + 只读快照）。
  * 运行时代码由 scripts/build-plugin.mjs 把 SNAPSHOT 和单文件 APP_HTML 注入本模板后写入 client.js。
- * 默认在面板内用 iframe srcDoc 运行三端 v0.6 完整合谱调试（增减小节、空拍位插入音符、音高/时值/技法/和弦/声部调试）；
- * 也可切到只读快照与调试信息。不会修改会话列表、不会访问 DSH host。
+ * 默认在面板内用 iframe srcDoc 运行调试台完整前端（16 小节可弹样例：古典吉他六线谱 Capo 1 + 高音旋律简谱；
+ * TAB 可点音组改音高/时值、点空拍位加音、分谱块末尾增减小节；简谱可试改；撤销重做/草稿自动保存）；
+ * 也可切到只读快照与调试信息。不会修改会话列表、不会访问 DSH host。调试改动先在插件内验收，定稿后再发布三端。
  */
 window.__ModuleLoader__.load({
   id: '@local/dsh-plugin-score-smith-debug',
@@ -27,8 +28,8 @@ window.__ModuleLoader__.load({
         copiedDiag: '诊断信息已复制',
         copyFailed: '复制失败，请在「数据」页手动复制',
         notice: '只读快照：不改会话列表，也不改 DSH 主机；谱面来自本机三端网页版的真实渲染结果。',
-        appTitle: '制谱师 · 合谱调试',
-        appHint: 'v0.6 完整调试：任意人声分谱块末尾增 / 减 1 小节（其它分谱一起顺移）· 空拍位插入音符 · 音高/时值/技法/和弦/声部 · 撤销重做 · 草稿自动保存',
+        appTitle: '制谱师 · 调试台',
+        appHint: 'v0.6.6 参考式低把位编排 + 跟练（16 小节）：默认进入古典吉他跟练，逐小节播放、1×/0.75×/0.5× 变速、循环 1/2/4/8 小节或整段 · 自动选 Capo 4 / A 调指法（相对品位≤5、同音组跨度≤3、换把≤3 品、0 超限、QA 通过）· 跟练高亮同时只亮一个音组 · 可切合谱调试试改音符/时值/空拍/小节 · 只读快照留存',
         appSnapshot: '只读快照',
         appOpen: '打开合谱调试',
         appNewWindow: '新窗口打开',
@@ -109,8 +110,8 @@ window.__ModuleLoader__.load({
         copiedDiag: 'Diagnostics copied',
         copyFailed: 'Copy failed — copy manually from the Data tab',
         notice: 'Read-only snapshot: session list and DSH host are untouched. Scores come from the real local web app render.',
-        appTitle: 'Score Smith · Score Debug',
-        appHint: 'v0.6 full debug: add/remove bars · insert notes in empty beats · pitch/duration/technique/chord/voice · undo/redo · autosaved draft',
+        appTitle: 'Score Smith · Debug Bench',
+        appHint: 'v0.6.6 reference-style low-position arrangement + practice (16 bars): opens on guitar practice with per-bar playback, 1×/0.75×/0.5× speed, 1/2/4/8-bar or full-range loops · automatic Capo 4 / A-shape fingering (≤5th position, ≤3-fret group span, ≤3-fret shifts, 0 violations, QA passed) · only one note-group highlight at a time · switch to the debug bench to edit notes/durations/slots/bars · read-only snapshot kept',
         appSnapshot: 'Read-only snapshot',
         appOpen: 'Open debug workbench',
         appNewWindow: 'Open in new window',
@@ -967,7 +968,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ssdbg-appbrand' },
               h(BrandMark, { size: 22 }),
               h('strong', null, t('appTitle')),
-              h('span', { className: 'ssdbg-appbadge' }, 'v' + VERSION + ' · 合谱调试'),
+              h('span', { className: 'ssdbg-appbadge' }, 'v' + VERSION + ' · 调试台'),
               h('em', null, t('appHint'))
             ),
             h('div', { className: 'ssdbg-appbar-actions' },

@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-plugin-score-smith-debug",
-  "version": "0.6.0",
+  "version": "0.6.6",
   "private": true,
   "type": "module",
-  "description": "制谱师 · 调试台（DSH 测试版插件）：默认在面板内运行三端 v0.6 完整「合谱调试」——任意人声分谱块末尾增 / 减 1 小节（其它分谱一起顺移）、空拍位插入音符、音高/时值/技法/和弦/声部调试、撤销重做与草稿保存；可切换只读快照、SVG 源码与调试数据。不改会话列表，不改 DSH 主机。 · Score Smith Debug Bench for DSH: full v0.6 score-debug workbench (add/remove bars, insert notes in empty beats, pitch/duration/technique/chord/voice) plus a read-only snapshot view.",
+  "description": "制谱师 · 调试台（DSH 测试版插件）：默认进入《将世事高枕》16 小节可弹样例的跟练播放页（参考式低把位编排 Capo 4 / A 调指法、相对品位≤5、同音组跨度≤3、换把≤3 品且 0 超限、自动自检、逐小节播放/循环/变速、单音组高亮），可切合谱调试（音符/时值/空拍插入/增减小节）与只读快照。不改会话列表，不改 DSH 主机。 · Score Smith Debug Bench for DSH: default guitar play-along practice view for an embedded 16-bar sample (reference-style low-position arrangement, automatic Capo 4 / A-shape fingering, ≤5th position, ≤3-fret group span, ≤3-fret shifts and 0 violations, automatic QA, per-bar playback/loops/speeds, single note-group highlight), plus a debug bench and read-only snapshot.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -21,7 +21,10 @@
   "scripts": {
     "build": "node scripts/build-plugin.mjs",
     "build:all": "node scripts/build-plugin.mjs --blocks=all",
-    "check": "node --check client.js && node --check scripts/build-plugin.mjs"
+    "check": "node --check client.js && node --check scripts/build-plugin.mjs",
+    "test:sample": "node scripts/test-sample16.mjs",
+    "test:embedded": "node scripts/test-embedded.mjs",
+    "test:practice": "node scripts/test-practice.mjs"
   },
   "dsh": {
     "bundle": {

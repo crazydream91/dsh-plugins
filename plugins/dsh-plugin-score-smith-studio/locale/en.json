@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Score Smith · Debug Bench",
-    "description": "A read-only Score Smith debug bench in the DSH sidebar: inspect real rendered score blocks, part modes and diagnostics. Does not touch the session list or the DSH host. Test build for debugging."
+    "description": "A Score Smith bench in the DSH sidebar: opens on a guitar play-along practice view for a 16-bar reference-style low-position arrangement sample of The World at Bay Beyond the Pillow — automatic Capo 4 / A-shape fingering (≤5th position, ≤3-fret group span, ≤3-fret shifts, 0 violations), automatic QA, plus melody jianpu. Per-bar playback, 1×/0.75×/0.5× speed, 1/2/4/8-bar or full-range loops, and only one note-group highlight at a time; switch to the debug bench to edit notes/durations/empty beats/bars, or to the read-only snapshot. Does not touch the session list or the DSH host. Test build."
   }
 }

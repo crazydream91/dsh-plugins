@@ -1,12 +1,15 @@
-// 从运行中的三端网页版 (8788) 提取真实曲目/分谱/分谱块 SVG，生成插件使用的：
+// 从运行中的网页版 (8788) 提取真实曲目/分谱/分谱块 SVG，生成插件使用的：
 //   1) 只读快照 SNAPSHOT（用于「只读快照」模式与诊断信息）；
-//   2) 单文件自包含的 v0.6 网页版 APP_HTML（内嵌 VexFlow、曲库数据、渲染器与 app.js，供插件面板里的
-//      iframe 直接运行完整的「合谱调试」：增减小节、空拍位插入音符、音高/时值/技法/和弦/声部、撤销重做）。
+//   2) 单文件自包含的 APP_HTML（内嵌 VexFlow、曲库数据、渲染器与 app.js，供插件面板里的
+//      iframe 直接运行「调试台」：吉他六线谱可试改、人声简谱可试改、增减小节、空拍位插入音符、音高/时值等）。
 // 用法（在插件根目录下，用 DSH 自带的 Node）：
 //   node scripts/build-plugin.mjs            # 只读快照每个模式内嵌前 3 个可渲染分谱块 + 完整调试 APP
 //   node scripts/build-plugin.mjs --blocks=all   # 只读快照内嵌全部分谱块
-//   node scripts/build-plugin.mjs --web=<path>   # 指定三端 web 目录（默认 ../score-smith-3ends/web）
+//   node scripts/build-plugin.mjs --web=<path>   # 指定 web 目录（默认 ../score-smith-3ends/web）
+//   node scripts/build-plugin.mjs --web=D:\next\score-smith-plugin\.build-web   # 调试台 staging（首遍谱数据）
 // 依赖：本机 8788 服务运行中；9333 端口的 headless Edge 调试实例运行中（见 README）。
+// 重要：8788 站点注册了 Service Worker（且 fetch 用 ignoreSearch 命中旧缓存），构建前必须绕 SW + 清 HTTP 缓存，
+// 否则会抓到旧 JS、把过期的页面数据打进插件。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,8 +54,18 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const session = await openSession({ width: 1440, height: 900, url: SOURCE });
 let snapshot;
 try {
-  await session.evaluate(`localStorage.clear(); true`);
-  await session.load(SOURCE);
+  // 8788 上有 Service Worker + HTTP 缓存；不绕开的话构建会拿到旧 JS/旧数据（测试时已踩过这个坑）。
+  await session.send('Network.enable');
+  await session.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await session.send('Network.setBypassServiceWorker', { bypass: true });
+  await session.send('Network.clearBrowserCache');
+  await session.evaluate(`(async () => {
+    localStorage.clear();
+    try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
+    try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
+    return true;
+  })()`);
+  await session.load(SOURCE + '?fresh=' + Date.now());
   await session.sleep(900);
   snapshot = await session.evaluate(`(async () => {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -73,6 +86,9 @@ try {
       songs: [],
     };
     const songIds = [...document.querySelectorAll('#songList [data-song]')].map((n) => n.dataset.song);
+    // v0.6.6 默认进入跟练页，快照需要在分块视图里抓每个分谱块的内嵌 SVG。
+    const blocksBtn = [...document.querySelectorAll('[data-view="blocks"]')].find((b) => !b.disabled);
+    if (blocksBtn) { blocksBtn.click(); await sleep(450); }
     for (const songId of songIds) {
       q('#songList [data-song="' + songId + '"]').click();
       await sleep(520);
@@ -184,7 +200,7 @@ for (const s of snapshot.songs) {
 }
 snapshot.stats = stats;
 snapshot.clientVersion = pkg.version;
-snapshot.appMode = 'full-debug-v0.6';
+snapshot.appMode = 'full-debug-v0.6.6-lowfret';
 const emptyPart = snapshot.songs.flatMap((s) => s.parts).filter((p) => p.blocks.length === 0);
 if (!stats.embeddedSvgs) throw new Error('没有提取到任何 SVG，检查 8788 页面状态');
 if (emptyPart.length && !emptyPart.every((p) => p.emptyState)) throw new Error('空模式缺少 emptyState');

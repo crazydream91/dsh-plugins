@@ -10,7 +10,7 @@
 |---|---|---|
 | `plugins/dsh-plugin-stems` | **音轨分离插件**：把歌曲/视频拆成鼓、贝斯、人声、其他 | DSH 插件协议、`ctx.tools.register`、demucs 子进程、任务队列 |
 | `plugins/dsh-plugin-score-smith` | **听音制谱**：分轨 → 识音 → 可编辑曲谱（五线谱/简谱/六线谱/鼓谱） | 音高识别、量化、乐理库、verovio 排版 |
-| `plugins/dsh-plugin-score-smith-studio` | **制谱师 · 调试台**：DSH 侧栏内嵌完整 v0.6 合谱调试（任意人声分谱块末尾加 / 减 1 小节、其它分谱一起顺移、空拍位插入音符、音高/时值/技法/和弦/声部、撤销重做、草稿保存），并可查看只读快照 / SVG 源码 / 调试 JSON | DSH Client slots（`sidebar.panellist` + `main`）、单文件应用 `iframe srcDoc`、`render-jianpu` / `render-debug` 真实谱面 |
+| `plugins/dsh-plugin-score-smith-studio` | **制谱师 · 调试台**（v0.6.6）：DSH 侧栏内嵌完整前端，默认进入《将世事高枕》16 小节可弹样例的跟练播放页（Capo 4 低把位自动编排、逐小节播放、1×/0.75×/0.5×、循环 1/2/4/8 小节或整段、同一时间只高亮一个音组）；可切分块 / 连续谱 / 合谱调试（TAB 音组改半音/八度/时值、空拍插入、块尾加减小节、撤销重做）与只读快照 / SVG 源码 / 调试 JSON | DSH Client slots（`sidebar.panellist` + `main`）、单文件应用 `iframe srcDoc`、TAB 品位与指法求解、自动 QA、`render-jianpu` / `render-debug` 真实谱面 |
 | `plugins/dsh-plugin-hello` | 最小可运行插件模板 | 插件启动契约、`inject`、patch 注入 |
 | `qq-bridge` | **QQ ↔ DSH 桥接**：在 QQ 里和被接入的助手聊天 | OneBot v11、零依赖 WebSocket 实现、断线自愈、多模态收发 |
 | `voice` | **本地语音克隆流水线** | F5-TTS 微调、素材切片筛选、ASR 校验、后期链 |

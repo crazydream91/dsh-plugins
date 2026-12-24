@@ -7,11 +7,16 @@
 | 插件 | 版本 | 说明 |
 |---|---|---|
 | `dsh-plugin-score-smith` | 0.1.0 | 听音制谱：分轨 → 识音 → 可编辑曲谱（五线谱 / 简谱 / 六线谱 / 鼓谱） |
-| `dsh-plugin-score-smith-studio` | 0.6.0 | 制谱师 · 调试台：DSH 面板内嵌 v0.6 合谱调试（任意人声分谱块末尾加 / 减 1 小节并全局顺移、空拍位插入音符、音高 / 时值 / 技法 / 和弦 / 声部、撤销重做、草稿保存）+ 只读快照 / SVG 源码 / 调试 JSON；不改 DSH 主机与会话列表 |
+| `dsh-plugin-score-smith-studio` | 0.6.6 | 制谱师 · 调试台：DSH 面板内嵌 v0.6.6 前端；默认《将世事高枕》16 小节可弹样例跟练播放（Capo 4 低把位编排、逐小节/变速/循环、单音组高亮），可切合谱调试（TAB 改音/时值/空拍插入/加减小节）与只读快照；不改 DSH 主机与会话列表 |
 | `dsh-plugin-stems` | 0.1.0 | 音轨分离：demucs 六轨拆分与混音 |
 | `dsh-plugin-hello` | 0.1.0 | 最小可运行插件模板 |
 | `qq-bridge` | — | QQ ↔ DSH 桥接（非插件，独立进程） |
 | `voice` / `gen` | — | 语音克隆与本地出图脚本集 |
+
+## [0.6.6] - 2026-12-23
+
+### Added
+- `dsh-plugin-score-smith-studio` 0.6.6：16 小节可弹样例（Capo 4 / A 调指法，相对品位≤5、同音组跨度≤3、换把≤3 且 0 超限；自动 QA pass）进入默认**跟练播放页**：逐小节播放、1×/0.75×/0.5×、循环 1/2/4/8 小节或整段、同一时间只高亮一个音组；新增 TAB 低把位自动编排（Capo 候选、八度重排/删音、换把连续性 DP、`qa.json` 自检）；调试台支持 TAB 品位数字、音组改音/时值、空拍插入与块尾加减小节。内嵌 `client.js` 1,357,981 字节，`snapshot.json` 82,380 字节；`test-sample16` 19/19、`test-practice` 18/18、`test-embedded` 20/20、`test_auto_qa` 20/20。三端 v0.6.6 存档包同步发布（web / Windows / Android，Android 未真机验证）。全曲 58 小节自动链仍为 QA warn（2 处换把超 3 品、other 第 23 小节能量警告），未声称全曲完成。
 
 ## [Unreleased]
 
